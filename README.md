@@ -35,8 +35,6 @@ flowchart LR
   API --> DB[("PostgreSQL")]
   API <-->|iCal| Calendarios["Calendários externos"]
   Migrator["DatabaseMigrator"] -->|Migrações| DB
-  DB -->|pg_dump| Backup["Worker de backup"]
-  Backup -->|Dump e manifesto| S3["Armazenamento compatível com S3"]
 ```
 
 | Componente | Responsabilidade |
@@ -44,9 +42,8 @@ flowchart LR
 | [Frontend](apps/web/README.md) | Aplicação em React, TypeScript, Vite, Tailwind CSS e shadcn/ui. Usa TanStack Query para consultar a API. |
 | [API](apps/api/src) | API REST em ASP.NET Core. Organiza regras de negócio em `Domain`, casos de uso em `Application`, persistência e integrações em `Infrastructure` e endpoints em `WebApi`. |
 | [Migrador](apps/api/src/DevInn.DatabaseMigrator) | Executa as migrações do banco da aplicação e do esquema de identidade em um processo separado. |
-| [Worker de backup](apps/backup/README.md) | Gera e valida dumps lógicos do PostgreSQL, envia os arquivos para armazenamento compatível com S3 e aplica retenção. |
 
-A API usa ASP.NET Core Identity e JWT para autenticação. Os acessos administrativos usam papéis distintos e as consultas de dados operacionais são feitas no contexto da pousada. A persistência combina EF Core com consultas SQL via Dapper. A sincronização periódica de iCal usa Quartz quando os jobs estão habilitados. A API e o worker emitem telemetria via OpenTelemetry.
+A API usa ASP.NET Core Identity e JWT para autenticação. Os acessos administrativos usam papéis distintos e as consultas de dados operacionais são feitas no contexto da pousada. A persistência combina EF Core com consultas SQL via Dapper. A sincronização periódica de iCal usa Quartz quando os jobs estão habilitados. A API emite telemetria via OpenTelemetry.
 
 ## Build e testes
 
@@ -56,10 +53,9 @@ Execute na raiz do repositório após instalar as dependências.
 pnpm --filter @dev-inn/web lint
 pnpm --filter @dev-inn/web build
 dotnet test --solution apps/api/DevInn.slnx
-dotnet test --solution apps/backup/DevInn.Backup.slnx
 ```
 
-O GitHub Actions executa lint e build do frontend e compila e testa as soluções .NET.
+O GitHub Actions executa lint e build do frontend e compila e testa a solução .NET da API.
 
 ## Contribuição
 

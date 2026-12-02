@@ -4,18 +4,11 @@
   "description": "DevInn - Booking Management System",
   "private": true,
   "type": "module",
-  "scripts": {
-    "railway:plan": "railway config plan",
-    "railway:plan:ci": "railway config plan --detailed-exit-code",
-    "prepare": "husky"
-  },
   "engines": {
     "node": ">=24.0.0",
     "pnpm": ">=10.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.2",
-    "husky": "^9.1.7",
-    "railway": "3.4.1"
+    "@biomejs/biome": "2.5.2"
   }
 }

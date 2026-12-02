@@ -272,11 +272,6 @@ Generated_Code/
 # because we have git ;-)
 _UpgradeReport_Files/
 Backup*/
-!apps/backup/
-!apps/backup/src/DevInn.Backup/
-apps/backup/**/bin/
-apps/backup/**/obj/
-apps/backup/artifacts/
 UpgradeLog*.XML
 UpgradeLog*.htm
 ServiceFabricBackup/
