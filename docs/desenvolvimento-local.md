@@ -1,6 +1,6 @@
 # Desenvolvimento local
 
-Você vai precisar de Git, Node.js 24 ou superior, pnpm 10 ou superior, SDK do .NET 10 e Docker em execução. Use um banco dedicado à demonstração e execute os comandos a partir da raiz do repositório.
+Você vai precisar de Git, Node.js 24 ou superior, pnpm 10 ou superior, SDK do .NET 11 e Docker em execução. Use um banco dedicado à demonstração e execute os comandos a partir da raiz do repositório.
 
 ## Instale as dependências e prepare o banco
 

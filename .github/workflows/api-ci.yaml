@@ -5,18 +5,17 @@ on:
     branches: [main]
     paths:
       - "apps/api/**"
+      - "global.json"
       - ".github/workflows/api-ci.yaml"
   pull_request:
     paths:
       - "apps/api/**"
+      - "global.json"
       - ".github/workflows/api-ci.yaml"
   workflow_dispatch:
 
 permissions:
   contents: read
-
-env:
-  DOTNET_VERSION: "10.0.x"
 
 concurrency:
   group: api-ci-${{ github.ref }}
@@ -45,7 +44,7 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: ${{ env.DOTNET_VERSION }}
+          global-json-file: global.json
 
       - name: Restore .NET packages
         working-directory: apps/api

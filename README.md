@@ -16,7 +16,7 @@ DevInn é um sistema de gestão de reservas para pousadas e pequenos hotéis. Em
 
 ## Desenvolvimento local
 
-O [guia de desenvolvimento](docs/desenvolvimento-local.md) mostra como rodar o frontend, a API e o PostgreSQL em Windows, macOS ou Linux. Você vai precisar de Git, Node.js 24+, pnpm 10+, SDK do .NET 10 e Docker.
+O [guia de desenvolvimento](docs/desenvolvimento-local.md) mostra como rodar o frontend, a API e o PostgreSQL em Windows, macOS ou Linux. Você vai precisar de Git, Node.js 24+, pnpm 10+, SDK do .NET 11 e Docker.
 
 A interface roda em `http://localhost:5173` e a documentação interativa da API fica em `http://localhost:5109/scalar`.
 
